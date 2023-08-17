@@ -1,5 +1,3 @@
 entropy/
-data/channelData/
-data/mvcExcelData/
-docs/MatlabFunctions/
-docs/pdf
+channelData/
+mvcExcelData/
