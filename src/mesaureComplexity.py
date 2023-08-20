@@ -3,43 +3,17 @@ import numpy as np
 import EntropyHub
 import entropy as ent
 from itertools import combinations
-from scipy.signal import correlate
 from scipy import signal
 import os
 from scipy.signal import butter,filtfilt
 import sys
 import porespy as ps
+from sklearn import preprocessing
+
 sys.path.append('../')
 from calculateSpreads import SpreadsFiringRate
 
 class getGeneralDataForDataFrame():
-    #initial Dataframe
-    def getInitialDataFrame():
-        data = {
-            'name':'',
-            'group': [],
-            'strong leg side':  [],
-            'injured leg side': [],
-            'muscle': [],
-            'arithmetic mean':[],
-            'median': [],
-            'variance': [],
-            'standart deviation': [],
-            'range (max-min)': [],
-            'interquantile Range': [],
-            'apEN_V1':[], #entropy_hub
-            #'apEN_V2':[], #entropy
-            #'apEN_V3':[], #own implementation
-            'sampEN_V1':[], #entropy_hub
-            #'sampEN_V2':[], #entropy
-            #'sampEN_V3':[], #own implementation
-            #'box_countingV1':[], #histogramm
-            #'box_countingV2':[], #hporespy package
-            #'correlation with FFT': []
-        }
-        df = pd.DataFrame(data)
-        return df
-    
     # mucsle
     def getMuscleNumber(s:str):
         if(s=='li_lateralis'):
@@ -192,7 +166,7 @@ class getGeneralDataForDataFrame():
         }
         return dictOfPatient[key]
 
-    #get Array with highest SNR and correct Timeslot
+    #get Array with highest SNR
     def getArrWithHighestSNR(arr:list):
         maxSNR = 0
         arrWithHighestSNR=[]
@@ -247,21 +221,52 @@ class getGeneralDataForDataFrame():
         emg = filtfilt(b, a, x) 
         
         return emg
-    
-    #get data for one row
-    def appendRowToDataframe(df:pd.DataFrame, fileName:str,arr:list, timeList:list,start:float=8.0, stop:float=13.0,m:int=2,r:float=np.nan):
-        data = getGeneralDataForDataFrame.getDataForRow(arr, timeList,start,stop, fileName,m,r)
-        df = pd.concat([df, pd.DataFrame([data])], ignore_index=True)
+       
+    #get correct timeslot
+    def getArrayForTimeSlope(arr1:list,timeArr:list,start:float=8.0,stop:float=13.0):
+        idxStart = timeArr.index(start)
+        idxEnd = timeArr.index(stop)
+
+        timeSlotArr = list(arr1[idxStart:idxEnd+1])
+
+        return timeSlotArr
+
+class getEntropy():
+     #initial Dataframe
+    def getInitialDataFrameForEntropy():
+        data = {
+            'name':'',
+            'group': [],
+            'strong leg side':  [],
+            'injured leg side': [],
+            'muscle': [],
+            'arithmetic mean':[],
+            'median': [],
+            'variance': [],
+            'standart deviation': [],
+            'range (max-min)': [],
+            'interquantile Range': [],
+            'apEN_V1':[], #entropy_hub
+            #'apEN_V2':[], #entropy
+            #'apEN_V3':[], #own implementation
+            'sampEN_V1':[], #entropy_hub
+            #'sampEN_V2':[], #entropy
+            #'sampEN_V3':[], #own implementation
+        }
+        df = pd.DataFrame(data)
         return df
     
-    def getDataForRow(arr:list,timeList:list,start:float,stop:float, fileName:str,m:int=2,r:float=np.nan):
-        idxStart = timeList.index(start)
-        idxEnd = timeList.index(stop)
+    #get data for one row
+    def appendRowToDataframeEntropy(df:pd.DataFrame, fileName:str,arr:list, timeList:list,start:float=8.0, stop:float=13.0,m:int=2,r:float=np.nan):
+        timsSlotArr = getGeneralDataForDataFrame.getArrayForTimeSlope(arr,timeList,start,stop)
+        data = getEntropy.getDataForRowForEntropy(timsSlotArr,fileName,m,r)
+        df = pd.concat([df, pd.DataFrame([data])], ignore_index=True)
+        return df
 
-        timeSlotArr = list(arr[idxStart:idxEnd+1])
+    def getDataForRowForEntropy(arr:list,fileName:str,m:int=2,r:float=np.nan):
         name = fileName.split('_')[0]
         muscle = fileName.split('_')[1] + '_' + fileName.split('_')[2]
-        variance = SpreadsFiringRate.getVariance(timeSlotArr)
+        variance = SpreadsFiringRate.getVariance(arr)
         
         data = {
             'name': name,
@@ -269,27 +274,23 @@ class getGeneralDataForDataFrame():
             'strong leg side':  getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['strong side'],
             'injured leg side': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['injured side'],
             'muscle': getGeneralDataForDataFrame.getMuscleNumber(muscle),
-            'arithmetic mean':SpreadsFiringRate.getArithmeticMean(timeSlotArr),
-            'median': SpreadsFiringRate.getMedian(timeSlotArr),
+            'arithmetic mean':SpreadsFiringRate.getArithmeticMean(arr),
+            'median': SpreadsFiringRate.getMedian(arr),
             'variance': variance,
             'standart deviation': SpreadsFiringRate.getStandardDeviation(variance),
-            'range (max-min)': SpreadsFiringRate.getRange(timeSlotArr),
-            'interquantile Range': SpreadsFiringRate.getInterQuantileRange(timeSlotArr),
-            'apEN_V1':complexityMeasurings.approximateEntropyWithEntroPyHub(timeSlotArr,m,r)[0][2], #entropy_hub
-            #'apEN_V2':complexityMeasurings.approximateEntropyWithEntroPy(timeSlotArr), #entropy
-            #'apEN_V3':complexityMeasurings.approximateEntropy(timeSlotArr,m,r), #own implementation
-            'sampEN_V1':complexityMeasurings.sampleEntropyWithEntroPyHub(timeSlotArr,m,r)[0][2], #entropy_hub
-            #'sampEN_V2':complexityMeasurings.sampleEntropyWithEntroPy(timeSlotArr), #entropy
-            #'sampEN_V3':complexityMeasurings.sampleEntropy(timeSlotArr,m,r), #own implementation
-            #'box_countingV1':'', #histogramm -> Zuvor muss plot erstellt werden fragwürdig ob notwendig
-            #'box_countingV2': '',#complexityMeasurings.boxCountPoresPy(timeSlotArr), #hporespy package
-            #'correlation with FFT': complexityMeasurings.correlateFFT(timeSlotArr,timeSlotArr),
-            #'timeslot:' + str(start) + '-' + str(stop): timeSlotArr 
+            'range (max-min)': SpreadsFiringRate.getRange(arr),
+            'interquantile Range': SpreadsFiringRate.getInterQuantileRange(arr),
+            'apEN_V1':complexityMeasurings.approximateEntropyWithEntroPyHub(arr,m,r)[0][2], #entropy_hub
+            #'apEN_V2':complexityMeasurings.approximateEntropyWithEntroPy(arr), #entropy
+            #'apEN_V3':complexityMeasurings.approximateEntropy(arr,m,r), #own implementation
+            'sampEN_V1':complexityMeasurings.sampleEntropyWithEntroPyHub(arr,m,r)[0][2], #entropy_hub
+            #'sampEN_V2':complexityMeasurings.sampleEntropyWithEntroPy(arr), #entropy
+            #'sampEN_V3':complexityMeasurings.sampleEntropy(arr,m,r), #own implementation
         }
         return data
-
-    def getDataFrameWithSpreadsOfRawData(path:str, storingPath:str ='./channelSpreadsWithoutABS.csv', start:float=8.0, stop:float=13.0,m:int=2,r:float=np.nan):
-        df = getGeneralDataForDataFrame.getInitialDataFrame()
+    
+    def getDataFrameWithSpreadsOfRawDataEntropy(path:str, storingPath:str ='./channelSpreadsWithoutABS.csv', start:float=8.0, stop:float=13.0,m:int=2,r:float=np.nan):
+        df = getEntropy.getInitialDataFrameForEntropy()
         # Files to open:
         # - NextEMGDataSpecs in DataCollection
         i = 0
@@ -309,12 +310,101 @@ class getGeneralDataForDataFrame():
             arr = getGeneralDataForDataFrame.getArrWithHighestSNR(emgf)
             timeList = (dfEMGSpecs['time'].astype(float)).to_list()
             #get all data for entry
-            df = getGeneralDataForDataFrame.appendRowToDataframe(df,file,arr,timeList, start, stop,m,r)
+            df = getEntropy.appendRowToDataframeEntropy(df,file,arr,timeList, start, stop,m,r)
             i+=1
         df.sort_values(by=['group','name'],ascending=True, inplace=True)
         df.to_csv(storingPath)
         return df
 
+
+class getBoxcountSlopes():
+ 
+    def getInitialDataFrameForBoxCounting():
+        data = {
+            'name':'',
+            'group': [],
+            'strong leg side':  [],
+            'injured leg side': [],
+            'muscle': [],
+            'slope 1':[], 
+            'slope 2':[], 
+            'slope 3':[], 
+            'slope 4':[], 
+            'slope 5':[], 
+            'slope 6':[], 
+            'slope 7':[], 
+            'slope 8':[], 
+            'slope 9':[], 
+            'slope 10':[], 
+            'mean slope middle': []
+        }
+        df = pd.DataFrame(data)
+        return df
+    
+    def appenRowToDataFrameForBoxcount(df:pd.DataFrame, arr:list, fileName:str, xSize:int, ySize:int):
+
+        name = fileName.split('_')[0]
+        muscle = fileName.split('_')[1] + '_' + fileName.split('_')[2]
+        boxSlopes = complexityMeasurings.boxCountPoresPy(arr,xSize,ySize)
+
+        data = {
+            'name': name,
+            'group': getGeneralDataForDataFrame.getGroupOfResearch(name),
+            'strong leg side':  getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['strong side'],
+            'injured leg side': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['injured side'],
+            'muscle': getGeneralDataForDataFrame.getMuscleNumber(muscle),
+            'slope 1': boxSlopes[0], 
+            'slope 2': boxSlopes[1], 
+            'slope 3': boxSlopes[2], 
+            'slope 4': boxSlopes[3], 
+            'slope 5': boxSlopes[4], 
+            'slope 6': boxSlopes[5], 
+            'slope 7': boxSlopes[6], 
+            'slope 8': boxSlopes[7], 
+            'slope 9': boxSlopes[8], 
+            'slope 10': boxSlopes[9], 
+            'mean slope middle': np.mean(boxSlopes[4:8])
+        }
+
+        df = pd.concat([df, pd.DataFrame([data])], ignore_index=True)
+        return df
+    
+    def getDataFrameForBoxcounting(path:str, storingPath:str ='./', start:float=8.0, stop:float=13.0,arraysize:int =2000):
+        df = getBoxcountSlopes.getInitialDataFrameForBoxCounting()
+        # Files to open:
+        # - NextEMGDataSpecs in DataCollection
+        i = 0
+
+        for file in os.listdir(path):
+            if(i%10 == 0):
+                print(df)
+                print(file)
+            #dataframe
+            dfEMGSpecs = pd.read_csv(path+'/'+file,index_col='Unnamed: 0')
+
+            #get channelwith highest snr
+            #get data for channels
+            emg = [dfEMGSpecs['Ch 5; VL(L) dEMG'].to_list(),dfEMGSpecs['Ch 6; VL(L) dEMG'].to_list(),dfEMGSpecs['Ch 7; VL(L) dEMG'].to_list(),dfEMGSpecs['Ch 8; VL(L) dEMG'].to_list()]
+            # sampling rate EMG
+            sre = 2000
+            emgt = signal.detrend(emg)
+            emgf = getGeneralDataForDataFrame.EMGfilt([emgt,sre])
+
+            #get needed array
+            arrtemp = getGeneralDataForDataFrame.getArrWithHighestSNR(emgf)
+            timeList = (dfEMGSpecs['time'].astype(float)).to_list()
+            #get array fpr correct time slot
+            arr = getGeneralDataForDataFrame.getArrayForTimeSlope(arrtemp,timeList,start,stop)
+
+            #get all data for entry
+            df = getBoxcountSlopes.appenRowToDataFrameForBoxcount(df,arr,file,arraysize,len(timeList))
+            i+=1
+
+        df.sort_values(by=['group','name'],ascending=True, inplace=True)
+        df.to_csv(storingPath)
+        return df
+    
+    
 
 class complexityMeasurings():
     #calculate Entropy with EntroPy package
@@ -381,15 +471,23 @@ class complexityMeasurings():
     def is_match(x_i:list, x_y:list, r:float):
         return all([abs(x - y) < r for (x, y) in zip(x_i, x_y)])
     
-    #fast fourier transformation
-    def correlateFFT(arr1:list,arr2:list,mode:str='full',method:str='fft'):
-        return correlate(arr1,arr2,mode,method) #array like
-    
     #boxcounting
-    def boxCountPoresPy(arr:list):
-        im = ps.generators.sierpinski_foam(4,5)
-        data = ps.metrics.boxcount(im)
+    def boxCountPoresPy(arr:list,xSize:int, ySize:int):
+        graph_matrix = np.zeros((ySize+1, 10001))  # initialisize matrix
 
-        return 
+        x = complexityMeasurings.scalingData(arr, ySize)
+        for i in range(xSize):
+            x_val = np.floor(x[i]).astype(int)
+            graph_matrix[x_val,i] = 1  
+        data = ps.metrics.boxcount(graph_matrix)
+
+        return data.slope
     
+    def scalingData(arr:list, arrSize:int):
+        liste = np.array([arr]).reshape(-1,1)
+        scaler = preprocessing.MinMaxScaler(feature_range=(0,arrSize))
+        normalizedlist=scaler.fit_transform(liste)
+        normalizedlist.flatten()
+
+        return normalizedlist
     
