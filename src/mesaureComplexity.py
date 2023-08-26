@@ -45,123 +45,153 @@ class getGeneralDataForDataFrame():
         dictOfPatient ={
             'BeRe87':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '3'
             },
             'ErHu96':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '5'
             },
             'ErRe96':{
                 'injured side': '',
-                'strong side': li
+                'strong side': li,
+                'matchGroup': '8'
             },
             'FlKa87':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '10'
             },
             'FrEi95':{
                 'injured side': '',
-                'strong side': li
+                'strong side': li,
+                'matchGroup': '1'
             },
             'FuYa93':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '4'
             },
             'JoAr92':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '2'
             },
             'MaAj93':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '6'
             },
             'PaKa95':{
                 'injured side': '',
-                'strong side':re
+                'strong side':re,
+                'matchGroup': '7'
             },
             'ToSi89':{
                 'injured side':'',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '9'
             },
             'ChBr85':{
                 'injured side': li,
-                'strong side':re
+                'strong side':re,
+                'matchGroup': '10'
             },
             'FaHa93':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '6'
             },
             'LoRa98':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '5'
             },
             'MiNe96':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '8'
             },
             'NoMe81':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '2'
             },
             'PaGl93':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '4'
             },
             'SePa96':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '7'
             },
             'StMa82':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '3'
             },
             'ThWe83':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '9'
             },
             'ViLu99':{
                 'injured side': li,
-                'strong side': li
+                'strong side': li,
+                'matchGroup': '1'
             },
             'AlLe96':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '5'
             },
             'AlSc92':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '7'
             },
             'AnAl99':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '8'
             },
             'ChHe81':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '2'
             },
             'ErHo97':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '10'
             },
             'FlSe93':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '6'
             },
             'JoKo96':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '1'
             },
             'JuJa99':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '4'
             },
             'SiHe84':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '9'
             },
             'StKe85':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '3'
             }
         }
         return dictOfPatient[key]
@@ -323,6 +353,7 @@ class getBoxcountSlopes():
         data = {
             'name':'',
             'group': [],
+            'matchGroup':[],
             'strong leg side':  [],
             'injured leg side': [],
             'muscle': [],
@@ -350,6 +381,7 @@ class getBoxcountSlopes():
         data = {
             'name': name,
             'group': getGeneralDataForDataFrame.getGroupOfResearch(name),
+            'matchGroup': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['matchGroup'],
             'strong leg side':  getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['strong side'],
             'injured leg side': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['injured side'],
             'muscle': getGeneralDataForDataFrame.getMuscleNumber(muscle),
@@ -363,7 +395,7 @@ class getBoxcountSlopes():
             'slope 8': boxSlopes[7], 
             'slope 9': boxSlopes[8], 
             'slope 10': boxSlopes[9], 
-            'mean slope middle': np.mean(boxSlopes[4:8])
+            'mean slope middle': np.mean(boxSlopes[5:9])
         }
 
         df = pd.concat([df, pd.DataFrame([data])], ignore_index=True)
@@ -397,7 +429,7 @@ class getBoxcountSlopes():
             arr = getGeneralDataForDataFrame.getArrayForTimeSlope(arrtemp,timeList,start,stop)
 
             #get all data for entry
-            df = getBoxcountSlopes.appenRowToDataFrameForBoxcount(df,arr,file,arraysize,len(timeList))
+            df = getBoxcountSlopes.appenRowToDataFrameForBoxcount(df,arr,file,len(arr),arraysize)
             i+=1
 
         df.sort_values(by=['group','name'],ascending=True, inplace=True)
@@ -419,13 +451,13 @@ class complexityMeasurings():
     # calculate EntroPy with EntropyHub package
     def approximateEntropyWithEntroPyHub(arr:list,m:int =2,r:float= np.nan):
         if np.isnan(r):
-            r = 0.2 * np.std(arr)
+            r = 0.1 * np.std(arr)# 0.2*...
         apEn = EntropyHub.ApEn(arr,m=m,r=r)
         return apEn
 
     def sampleEntropyWithEntroPyHub(arr:list,m:int =2,r:float= np.nan):
         if np.isnan(r):
-            r = 0.2 * np.std(arr)
+            r = 0.1 * np.std(arr)# 0.2*...
         sEN = EntropyHub.SampEn(arr,m=m,r=r)
         return sEN
 
@@ -473,14 +505,13 @@ class complexityMeasurings():
     
     #boxcounting
     def boxCountPoresPy(arr:list,xSize:int, ySize:int):
-        graph_matrix = np.zeros((ySize+1, 10001))  # initialisize matrix
+        graph_matrix = np.zeros((ySize+1, xSize))  # initialisize matrix
 
         x = complexityMeasurings.scalingData(arr, ySize)
         for i in range(xSize):
             x_val = np.floor(x[i]).astype(int)
             graph_matrix[x_val,i] = 1  
         data = ps.metrics.boxcount(graph_matrix)
-
         return data.slope
     
     def scalingData(arr:list, arrSize:int):
