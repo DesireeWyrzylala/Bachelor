@@ -46,152 +46,182 @@ class getGeneralDataForDataFrame():
             'BeRe87':{
                 'injured side': '',
                 'strong side': re,
-                'matchGroup': '3'
+                'matchGroup': '3',
+                'auswahl': li
             },
             'ErHu96':{
                 'injured side': '',
                 'strong side': re,
-                'matchGroup': '5'
+                'matchGroup': '5',
+                'auswahl':  re
             },
             'ErRe96':{
                 'injured side': '',
                 'strong side': li,
-                'matchGroup': '8'
+                'matchGroup': '8',
+                'auswahl': li
             },
             'FlKa87':{
                 'injured side': '',
                 'strong side': re,
-                'matchGroup': '10'
+                'matchGroup': '10',
+                'auswahl': li
             },
             'FrEi95':{
                 'injured side': '',
                 'strong side': li,
-                'matchGroup': '1'
+                'matchGroup': '1',
+                'auswahl': li
             },
             'FuYa93':{
                 'injured side': '',
                 'strong side': re,
-                'matchGroup': '4'
+                'matchGroup': '4',
+                'auswahl': li
             },
             'JoAr92':{
                 'injured side': '',
                 'strong side': re,
-                'matchGroup': '2'
+                'matchGroup': '2',
+                'auswahl': re
             },
             'MaAj93':{
                 'injured side': '',
                 'strong side': re,
-                'matchGroup': '6'
+                'matchGroup': '6',
+                'auswahl': li
             },
             'PaKa95':{
                 'injured side': '',
                 'strong side':re,
-                'matchGroup': '7'
+                'matchGroup': '7',
+                'auswahl': li
             },
             'ToSi89':{
                 'injured side':'',
                 'strong side': re,
-                'matchGroup': '9'
+                'matchGroup': '9',
+                'auswahl': li
             },
             'ChBr85':{
                 'injured side': li,
                 'strong side':re,
-                'matchGroup': '10'
+                'matchGroup': '10',
+                'auswahl': ''
             },
             'FaHa93':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '6'
+                'matchGroup': '6',
+                'auswahl': ''
             },
             'LoRa98':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '5'
+                'matchGroup': '5',
+                'auswahl': ''
             },
             'MiNe96':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '8'
+                'matchGroup': '8',
+                'auswahl': ''
             },
             'NoMe81':{
                 'injured side': li,
                 'strong side': re,
-                'matchGroup': '2'
+                'matchGroup': '2',
+                'auswahl': ''
             },
             'PaGl93':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '4'
+                'matchGroup': '4',
+                'auswahl': ''
             },
             'SePa96':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '7'
+                'matchGroup': '7',
+                'auswahl': ''
             },
             'StMa82':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '3'
+                'matchGroup': '3',
+                'auswahl': ''
             },
             'ThWe83':{
                 'injured side': li,
                 'strong side': re,
-                'matchGroup': '9'
+                'matchGroup': '9',
+                'auswahl': ''
             },
             'ViLu99':{
                 'injured side': li,
                 'strong side': li,
-                'matchGroup': '1'
+                'matchGroup': '1',
+                'auswahl': ''
             },
             'AlLe96':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '5'
+                'matchGroup': '5',
+                'auswahl': ''
             },
             'AlSc92':{
                 'injured side': li,
                 'strong side': re,
-                'matchGroup': '7'
+                'matchGroup': '7',
+                'auswahl': ''
             },
             'AnAl99':{
                 'injured side': li,
                 'strong side': re,
-                'matchGroup': '8'
+                'matchGroup': '8',
+                'auswahl': ''
             },
             'ChHe81':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '2'
+                'matchGroup': '2',
+                'auswahl': ''
             },
             'ErHo97':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '10'
+                'matchGroup': '10',
+                'auswahl': ''
             },
             'FlSe93':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '6'
+                'matchGroup': '6',
+                'auswahl': ''
             },
             'JoKo96':{
                 'injured side': li,
                 'strong side': re,
-                'matchGroup': '1'
+                'matchGroup': '1',
+                'auswahl': ''
             },
             'JuJa99':{
                 'injured side': li,
                 'strong side': re,
-                'matchGroup': '4'
+                'matchGroup': '4',
+                'auswahl': ''
             },
             'SiHe84':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '9'
+                'matchGroup': '9',
+                'auswahl': ''
             },
             'StKe85':{
                 'injured side': re,
                 'strong side': re,
-                'matchGroup': '3'
+                'matchGroup': '3',
+                'auswahl': ''
             }
         }
         return dictOfPatient[key]
@@ -267,9 +297,11 @@ class getEntropy():
         data = {
             'name':'',
             'group': [],
+            'matchGroup': [],
             'strong leg side':  [],
             'injured leg side': [],
             'muscle': [],
+            'auswahl':[],
             'arithmetic mean':[],
             'median': [],
             'variance': [],
@@ -301,9 +333,11 @@ class getEntropy():
         data = {
             'name': name,
             'group': getGeneralDataForDataFrame.getGroupOfResearch(name),
+            'matchGroup': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['matchGroup'],
             'strong leg side':  getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['strong side'],
             'injured leg side': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['injured side'],
             'muscle': getGeneralDataForDataFrame.getMuscleNumber(muscle),
+            'auswahl': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['auswahl'],
             'arithmetic mean':SpreadsFiringRate.getArithmeticMean(arr),
             'median': SpreadsFiringRate.getMedian(arr),
             'variance': variance,
@@ -357,6 +391,7 @@ class getBoxcountSlopes():
             'strong leg side':  [],
             'injured leg side': [],
             'muscle': [],
+            'auswahl': [],
             'slope 1':[], 
             'slope 2':[], 
             'slope 3':[], 
@@ -385,6 +420,7 @@ class getBoxcountSlopes():
             'strong leg side':  getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['strong side'],
             'injured leg side': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['injured side'],
             'muscle': getGeneralDataForDataFrame.getMuscleNumber(muscle),
+            'auswahl': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['auswahl'],
             'slope 1': boxSlopes[0], 
             'slope 2': boxSlopes[1], 
             'slope 3': boxSlopes[2], 
@@ -395,7 +431,7 @@ class getBoxcountSlopes():
             'slope 8': boxSlopes[7], 
             'slope 9': boxSlopes[8], 
             'slope 10': boxSlopes[9], 
-            'mean slope middle': np.mean(boxSlopes[5:9])
+            'mean slope middle': np.mean(boxSlopes[4:8])
         }
 
         df = pd.concat([df, pd.DataFrame([data])], ignore_index=True)
@@ -451,13 +487,13 @@ class complexityMeasurings():
     # calculate EntroPy with EntropyHub package
     def approximateEntropyWithEntroPyHub(arr:list,m:int =2,r:float= np.nan):
         if np.isnan(r):
-            r = 0.1 * np.std(arr)# 0.2*...
+            r = 0.2 * np.std(arr)
         apEn = EntropyHub.ApEn(arr,m=m,r=r)
         return apEn
 
     def sampleEntropyWithEntroPyHub(arr:list,m:int =2,r:float= np.nan):
         if np.isnan(r):
-            r = 0.1 * np.std(arr)# 0.2*...
+            r = 0.2 * np.std(arr)
         sEN = EntropyHub.SampEn(arr,m=m,r=r)
         return sEN
 
