@@ -108,133 +108,193 @@ class CorrelateChannelData():
         dictOfPatient ={
             'BeRe87':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '3',
+                'auswahl': li
             },
             'ErHu96':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '5',
+                'auswahl':  re
             },
             'ErRe96':{
                 'injured side': '',
-                'strong side': li
+                'strong side': li,
+                'matchGroup': '8',
+                'auswahl': li
             },
             'FlKa87':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '10',
+                'auswahl': li
             },
             'FrEi95':{
                 'injured side': '',
-                'strong side': li
+                'strong side': li,
+                'matchGroup': '1',
+                'auswahl': li
             },
             'FuYa93':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '4',
+                'auswahl': li
             },
             'JoAr92':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '2',
+                'auswahl': re
             },
             'MaAj93':{
                 'injured side': '',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '6',
+                'auswahl': li
             },
             'PaKa95':{
                 'injured side': '',
-                'strong side':re
+                'strong side':re,
+                'matchGroup': '7',
+                'auswahl': li
             },
             'ToSi89':{
                 'injured side':'',
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '9',
+                'auswahl': li
             },
             'ChBr85':{
                 'injured side': li,
-                'strong side':re
+                'strong side':re,
+                'matchGroup': '10',
+                'auswahl': ''
             },
             'FaHa93':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '6',
+                'auswahl': ''
             },
             'LoRa98':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '5',
+                'auswahl': ''
             },
             'MiNe96':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '8',
+                'auswahl': ''
             },
             'NoMe81':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '2',
+                'auswahl': ''
             },
             'PaGl93':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '4',
+                'auswahl': ''
             },
             'SePa96':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '7',
+                'auswahl': ''
             },
             'StMa82':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '3',
+                'auswahl': ''
             },
             'ThWe83':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '9',
+                'auswahl': ''
             },
             'ViLu99':{
                 'injured side': li,
-                'strong side': li
+                'strong side': li,
+                'matchGroup': '1',
+                'auswahl': ''
             },
             'AlLe96':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '5',
+                'auswahl': ''
             },
             'AlSc92':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '7',
+                'auswahl': ''
             },
             'AnAl99':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '8',
+                'auswahl': ''
             },
             'ChHe81':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '2',
+                'auswahl': ''
             },
             'ErHo97':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '10',
+                'auswahl': ''
             },
             'FlSe93':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '6',
+                'auswahl': ''
             },
             'JoKo96':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '1',
+                'auswahl': ''
             },
             'JuJa99':{
                 'injured side': li,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '4',
+                'auswahl': ''
             },
             'SiHe84':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '9',
+                'auswahl': ''
             },
             'StKe85':{
                 'injured side': re,
-                'strong side': re
+                'strong side': re,
+                'matchGroup': '3',
+                'auswahl': ''
             }
         }
         return dictOfPatient[key]
     
     #create plots
-    def getFigure(text:str):
+    def getFigure(text:str, timeslotText:str):
         fig = go.Figure()
         fig.update_layout(
                 font_size=12,
-                title={'text': 'Auto-Korrelation der Kanaldaten in der Zeit 8-13 im ' + text,
+                title={'text': 'Auto-Korrelation der Kanaldaten in der Zeit '+timeslotText+' im ' + text,
                         'x':0.5,'y':0.97, 'xanchor':'center','yanchor':'top',
                         'font':dict(size=25)},
                 showlegend=True, width = 1400, height = 800,
@@ -244,15 +304,15 @@ class CorrelateChannelData():
         
         return fig
 
-    def getAllInitialFigures():
-        fig1 = CorrelateChannelData.getFigure('M. lateralis der unverletzten Seite')
-        fig2 = CorrelateChannelData.getFigure('M. lateralis der verletzten Seite')
-        fig3 = CorrelateChannelData.getFigure('M. medialis der unverletzten Seite')
-        fig4 = CorrelateChannelData.getFigure('M. medialis der verletzten Seite')
+    def getAllInitialFigures(timeslotTest:str):
+        fig1 = CorrelateChannelData.getFigure('M. lateralis der unverletzten Seite',timeslotTest)
+        fig2 = CorrelateChannelData.getFigure('M. lateralis der verletzten Seite',timeslotTest)
+        fig3 = CorrelateChannelData.getFigure('M. medialis der unverletzten Seite',timeslotTest)
+        fig4 = CorrelateChannelData.getFigure('M. medialis der verletzten Seite',timeslotTest)
 
         return fig1,fig2,fig3,fig4
     
-    def addTraceToFigureAndGenerateOwnPlots(fig1: go.Figure, channel_cor:list,groupKey:str,newGroup:bool, muscleName:str, legSideText:str, nameOfPerson:str):
+    def addTraceToFigureAndGenerateOwnPlots(fig1: go.Figure, channel_cor:list,groupKey:str,newGroup:bool, muscleName:str, legSideText:str, nameOfPerson:str,timeslotText:str):
         groups = {
             '1': 'Kontrollgruppe',
             '2': 'Prima ACL',
@@ -267,15 +327,22 @@ class CorrelateChannelData():
         }
         indexList = np.arange(start=0,stop=len(channel_cor),step=1)
         if legSideText != 'schwachen' :
-            fig1.add_trace(go.Scatter(x= indexList, y= channel_cor, mode='lines', name=groups[groupKey],legendgroup=groups[groupKey], showlegend=newGroup,marker = dict(color = colors[groupKey])))
+            infotext = 'Name: ' + nameOfPerson
+            fig1.add_trace(go.Scatter(x= indexList, y= channel_cor, mode='lines', name=groups[groupKey],legendgroup=groups[groupKey], showlegend=newGroup,marker = dict(color = colors[groupKey]),hovertext=infotext))
 
         #save own plot
         title = muscleName + ' der ' + legSideText + ' Seite von '+ nameOfPerson
-        fig2 = CorrelateChannelData.getFigure(title)
+        fig2 = CorrelateChannelData.getFigure(title,timeslotText)
         musc = muscleName.split(' ')[1]
         fig2.add_trace(go.Scatter(x= indexList, y= channel_cor, mode='lines', name=groups[groupKey], showlegend=True,marker = dict(color = colors[groupKey])))
-        fig2.write_html('../../DataCollection/Plots/correlation/autocorrelation_8-13_'+ musc + '_' +legSideText+ 'Seite_'+ nameOfPerson + '.html')
-        fig2.write_image('../../DataCollection/Plots/correlation/autocorrelation_8-13_'+ musc + '_' +legSideText+ 'Seite_'+ nameOfPerson +'.png')
+
+        #store path and create folder if not exists
+        storingPath = '../../DataCollection/Plots/correlation/' + timeslotText[:-1] +'/'
+        if not os.path.exists(storingPath[:-1]):
+            # If it doesn't exist, create it
+            os.makedirs(storingPath[:-1])
+        fig2.write_html(storingPath + 'autocorrelation_'+timeslotText+ musc + '_' +legSideText+ 'Seite_'+ nameOfPerson + '.html')
+        fig2.write_image(storingPath + 'autocorrelation_'+timeslotText+ musc + '_' +legSideText+ 'Seite_'+ nameOfPerson +'.png')
         
         return fig1
     
@@ -290,13 +357,13 @@ class CorrelateChannelData():
         return result
     
     #all in one
-    def getAllCorrelationPlots(path:str,storingPath:str,mode1:str='full',mode2:str='same',method:str='auto',start:float =8.0,stop:float=13.0):
-        fig1,fig2,fig3,fig4 = CorrelateChannelData.getAllInitialFigures()
+    def getAllCorrelationPlots(path:str,storingPath:str,mode1:str='full',mode2:str='same',method:str='auto',start:float =8.0,stop:float=8.25):
+        fig1,fig2,fig3,fig4 = CorrelateChannelData.getAllInitialFigures(str(start)+'-'+str(stop))
         groupsArr1 = []
         groupsArr2 = []
         groupsArr3 = []
         groupsArr4 = []
-
+        timeSlotText = str(start)+'_'+str(stop) + '_'
         for file in os.listdir(path):
             #dataframe
             dfEMGSpecs = pd.read_csv(path+'/'+file,index_col='Unnamed: 0')
@@ -329,7 +396,7 @@ class CorrelateChannelData():
             musc = muscleName.split(' ')[1]
             legData = CorrelateChannelData.getInjurendANdStrongLegSide(name,musc)
             if groupKey == '1':
-                if muscleNumber == legData['strong side']:
+                if muscleNumber == legData['auswahl']:
                     legSideText = 'starken'
                 else:
                     legSideText = 'schwachen'  
@@ -344,33 +411,37 @@ class CorrelateChannelData():
                 newGroup = groupKey not in groupsArr1
                 if legSideText != 'schwachen' :
                     groupsArr1.append(groupKey)
-                fig1 = CorrelateChannelData.addTraceToFigureAndGenerateOwnPlots(fig1,arr_cor,groupKey,newGroup,muscleName,legSideText,name)
+                fig1 = CorrelateChannelData.addTraceToFigureAndGenerateOwnPlots(fig1,arr_cor,groupKey,newGroup,muscleName,legSideText,name,timeSlotText)
             # fig 2 : lateralis  injured
             if muscleName == 'M. lateralis' and (legSideText != 'unverletzten'):
                 newGroup = groupKey not in groupsArr2
                 if legSideText != 'schwachen':
                     groupsArr2.append(groupKey)
-                fig2 = CorrelateChannelData.addTraceToFigureAndGenerateOwnPlots(fig2,arr_cor,groupKey,newGroup,muscleName,legSideText,name)
+                fig2 = CorrelateChannelData.addTraceToFigureAndGenerateOwnPlots(fig2,arr_cor,groupKey,newGroup,muscleName,legSideText,name,timeSlotText)
             # fig 3 : medialis not injured
             if muscleName == 'M. medialis' and (legSideText != 'verletzten'):
                 newGroup = groupKey not in groupsArr3
                 if legSideText != 'schwachen':
                     groupsArr3.append(groupKey)
-                fig3 = CorrelateChannelData.addTraceToFigureAndGenerateOwnPlots(fig3,arr_cor,groupKey,newGroup,muscleName,legSideText,name)
+                fig3 = CorrelateChannelData.addTraceToFigureAndGenerateOwnPlots(fig3,arr_cor,groupKey,newGroup,muscleName,legSideText,name,timeSlotText)
             # fig 4 : medialis injured
             if muscleName == 'M. medialis'and (legSideText != 'unverletzten'):
                 newGroup = groupKey not in groupsArr4
                 if legSideText != 'schwachen':
                     groupsArr4.append(groupKey)
-                fig4 = CorrelateChannelData.addTraceToFigureAndGenerateOwnPlots(fig4,arr_cor,groupKey,newGroup,muscleName,legSideText,name)
+                fig4 = CorrelateChannelData.addTraceToFigureAndGenerateOwnPlots(fig4,arr_cor,groupKey,newGroup,muscleName,legSideText,name,timeSlotText)
             else:
                 continue
         
+        storingPath = storingPath + timeSlotText[:-1] + '/all/'
+        if not os.path.exists(storingPath[:-1]):
+            # If it doesn't exist, create it
+            os.makedirs(storingPath[:-1])
         #save all fugures
-        CorrelateChannelData.savePlots(fig1,storingPath+'autocorrelation_8-13_lateralis_NotInjuredSide')
-        CorrelateChannelData.savePlots(fig2,storingPath+'autocorrelation_8-13_lateralis_InjuredSide')
-        CorrelateChannelData.savePlots(fig3,storingPath+'autocorrelation_8-13_medialis_NotInjuredSide')
-        CorrelateChannelData.savePlots(fig4,storingPath+'autocorrelation_8-13_medialis_InjuredSide')
+        CorrelateChannelData.savePlots(fig1,storingPath+'autocorrelation_'+timeSlotText+'lateralis_NotInjuredSide')
+        CorrelateChannelData.savePlots(fig2,storingPath+'autocorrelation_'+timeSlotText+'_lateralis_InjuredSide')
+        CorrelateChannelData.savePlots(fig3,storingPath+'autocorrelation_'+timeSlotText+'_medialis_NotInjuredSide')
+        CorrelateChannelData.savePlots(fig4,storingPath+'autocorrelation_'+timeSlotText+'_medialis_InjuredSide')
 
         return fig1,fig2,fig3,fig4
     
