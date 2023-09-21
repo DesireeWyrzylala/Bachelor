@@ -472,7 +472,76 @@ class getBoxcountSlopes():
         df.to_csv(storingPath)
         return df
     
+class getOtherFractaleDimensions():
+    def getInitialDataFrameForFD():
+        data = {
+            'name':'',
+            'group': [],
+            'matchGroup':[],
+            'strong leg side':  [],
+            'injured leg side': [],
+            'muscle': [],
+            'auswahl': [],
+            'katz': [],
+            'detrended fluctuation': []
+        }
+        df = pd.DataFrame(data)
+        return df
     
+    def appenRowToDataFrameForFD(df:pd.DataFrame, arr:list, fileName:str):
+
+        name = fileName.split('_')[0]
+        muscle = fileName.split('_')[1] + '_' + fileName.split('_')[2]
+
+        data = {
+            'name': name,
+            'group': getGeneralDataForDataFrame.getGroupOfResearch(name),
+            'matchGroup': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['matchGroup'],
+            'strong leg side':  getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['strong side'],
+            'injured leg side': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['injured side'],
+            'muscle': getGeneralDataForDataFrame.getMuscleNumber(muscle),
+            'auswahl': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['auswahl'],
+            'katz': complexityMeasurings.katzFractaledDimension(arr=arr),
+            'detrended fluctuation': complexityMeasurings.detrendedFluctuationAnalysis(arr=arr)
+        }
+
+        df = pd.concat([df, pd.DataFrame([data])], ignore_index=True)
+        return df
+    
+    def getDataFrameForFD(path:str, storingPath:str ='./', start:float=8.0, stop:float=13.0):
+        df = getOtherFractaleDimensions.getInitialDataFrameForFD()
+        # Files to open:
+        # - NextEMGDataSpecs in DataCollection
+        i = 0
+
+        for file in os.listdir(path):
+            if(i%10 == 0):
+                print(df)
+                print(file)
+            #dataframe
+            dfEMGSpecs = pd.read_csv(path+'/'+file,index_col='Unnamed: 0')
+
+            #get channelwith highest snr
+            #get data for channels
+            emg = [dfEMGSpecs['Ch 5; VL(L) dEMG'].to_list(),dfEMGSpecs['Ch 6; VL(L) dEMG'].to_list(),dfEMGSpecs['Ch 7; VL(L) dEMG'].to_list(),dfEMGSpecs['Ch 8; VL(L) dEMG'].to_list()]
+            # sampling rate EMG
+            sre = 2000
+            emgt = signal.detrend(emg)
+            emgf = getGeneralDataForDataFrame.EMGfilt([emgt,sre])
+
+            #get needed array
+            arrtemp = getGeneralDataForDataFrame.getArrWithHighestSNR(emgf)
+            timeList = (dfEMGSpecs['time'].astype(float)).to_list()
+            #get array fpr correct time slot
+            arr = getGeneralDataForDataFrame.getArrayForTimeSlope(arrtemp,timeList,start,stop)
+
+            #get all data for entry
+            df = getOtherFractaleDimensions.appenRowToDataFrameForFD(df,arr,file)
+            i+=1
+
+        df.sort_values(by=['group','name'],ascending=True, inplace=True)
+        df.to_csv(storingPath)
+        return df
 
 class complexityMeasurings():
     #calculate Entropy with EntroPy package
@@ -558,3 +627,10 @@ class complexityMeasurings():
 
         return normalizedlist
     
+    def katzFractaledDimension(arr:list):
+        fd = ent.katz_fd(arr)
+        return fd
+
+    def detrendedFluctuationAnalysis(arr:list):
+        dfa = ent.detrended_fluctuation(arr)
+        return dfa
