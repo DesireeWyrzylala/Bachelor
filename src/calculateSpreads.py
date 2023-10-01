@@ -77,6 +77,9 @@ class SpreadsFiringRate():
             'name': nameOfPerson,
             'group': groupeOfResearch,
             'muscle': muscleNumber,
+            'strong leg side':  general.getInjurendANdStrongLegSide(nameOfPerson)['strong side'],
+            'injured leg side': general.getInjurendANdStrongLegSide(nameOfPerson)['injured side'],
+            'auswahl': general.getInjurendANdStrongLegSide(nameOfPerson)['auswahl'],
             'arithmetic mean':arithmeticMean,
             'median': medianVal,
             'variance': variance,
@@ -114,6 +117,9 @@ class SpreadsFiringRate():
             'name':'',
             'group': [],
             'muscle': [],
+            'strong leg side':  [],
+            'injured leg side': [],
+            'auswahl': [],
             'arithmetic mean':[],
             'median': [],
             'variance': [],
@@ -140,6 +146,195 @@ class SpreadsFiringRate():
         df.to_csv('../../DataCollection/spreads/'+colName+'.csv')
         
         return df
+
+class general():
+    #strong leg and injured leg
+    def getInjurendANdStrongLegSide(key:str):
+        li = 'links'
+        re = 'rechts'
+        dictOfPatient ={
+            'BeRe87':{
+                'injured side': '',
+                'strong side': re,
+                'matchGroup': '3',
+                'auswahl': li
+            },
+            'ErHu96':{
+                'injured side': '',
+                'strong side': re,
+                'matchGroup': '5',
+                'auswahl':  re
+            },
+            'ErRe96':{
+                'injured side': '',
+                'strong side': li,
+                'matchGroup': '8',
+                'auswahl': li
+            },
+            'FlKa87':{
+                'injured side': '',
+                'strong side': re,
+                'matchGroup': '10',
+                'auswahl': li
+            },
+            'FrEi95':{
+                'injured side': '',
+                'strong side': li,
+                'matchGroup': '1',
+                'auswahl': li
+            },
+            'FuYa93':{
+                'injured side': '',
+                'strong side': re,
+                'matchGroup': '4',
+                'auswahl': li
+            },
+            'JoAr92':{
+                'injured side': '',
+                'strong side': re,
+                'matchGroup': '2',
+                'auswahl': re
+            },
+            'MaAj93':{
+                'injured side': '',
+                'strong side': re,
+                'matchGroup': '6',
+                'auswahl': li
+            },
+            'PaKa95':{
+                'injured side': '',
+                'strong side':re,
+                'matchGroup': '7',
+                'auswahl': li
+            },
+            'ToSi89':{
+                'injured side':'',
+                'strong side': re,
+                'matchGroup': '9',
+                'auswahl': li
+            },
+            'ChBr85':{
+                'injured side': li,
+                'strong side':re,
+                'matchGroup': '10',
+                'auswahl': ''
+            },
+            'FaHa93':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '6',
+                'auswahl': ''
+            },
+            'LoRa98':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '5',
+                'auswahl': ''
+            },
+            'MiNe96':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '8',
+                'auswahl': ''
+            },
+            'NoMe81':{
+                'injured side': li,
+                'strong side': re,
+                'matchGroup': '2',
+                'auswahl': ''
+            },
+            'PaGl93':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '4',
+                'auswahl': ''
+            },
+            'SePa96':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '7',
+                'auswahl': ''
+            },
+            'StMa82':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '3',
+                'auswahl': ''
+            },
+            'ThWe83':{
+                'injured side': li,
+                'strong side': re,
+                'matchGroup': '9',
+                'auswahl': ''
+            },
+            'ViLu99':{
+                'injured side': li,
+                'strong side': li,
+                'matchGroup': '1',
+                'auswahl': ''
+            },
+            'AlLe96':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '5',
+                'auswahl': ''
+            },
+            'AlSc92':{
+                'injured side': li,
+                'strong side': re,
+                'matchGroup': '7',
+                'auswahl': ''
+            },
+            'AnAl99':{
+                'injured side': li,
+                'strong side': re,
+                'matchGroup': '8',
+                'auswahl': ''
+            },
+            'ChHe81':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '2',
+                'auswahl': ''
+            },
+            'ErHo97':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '10',
+                'auswahl': ''
+            },
+            'FlSe93':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '6',
+                'auswahl': ''
+            },
+            'JoKo96':{
+                'injured side': li,
+                'strong side': re,
+                'matchGroup': '1',
+                'auswahl': ''
+            },
+            'JuJa99':{
+                'injured side': li,
+                'strong side': re,
+                'matchGroup': '4',
+                'auswahl': ''
+            },
+            'SiHe84':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '9',
+                'auswahl': ''
+            },
+            'StKe85':{
+                'injured side': re,
+                'strong side': re,
+                'matchGroup': '3',
+                'auswahl': ''
+            }
+        }
+        return dictOfPatient[key]
 
 class SpreadsRawData():
     def getArrWithHighestSNR(arr:list):
