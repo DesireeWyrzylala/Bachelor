@@ -567,7 +567,10 @@ class meanOfSelectesRows():
             dfTemp = pd.read_csv(path+'/'+file)
             name = file.split('_')[0]
             nanList = dfTemp[dfTemp[colName].isna()]
-            arr = dfTemp[colName][:nanList.index[0]]
+            if len(nanList)  > 0:
+                arr = dfTemp[colName][:nanList.index[0]].astype(float)
+            else:
+                arr = dfTemp[colName][:].astype(float)
             data = {
                 'name': name,
                 'group': SpreadsFiringRate.getGroupOfResearch(name),
@@ -591,7 +594,11 @@ class meanOfSelectesRows():
             dfTemp = pd.read_csv(path+'/'+file)
             name = file.split('_')[0]
             nanList = dfTemp[dfTemp[colName].isna()]
-            arr = dfTemp[colName][:nanList.index[0]].astype(float)
+            if len(nanList)  > 0:
+                arr = dfTemp[colName][:nanList.index[0]].astype(float)
+            else:
+                arr = dfTemp[colName][:].astype(float)
+
             data = {
                 'name': name,
                 'group': SpreadsFiringRate.getGroupOfResearch(name),
