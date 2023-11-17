@@ -6,10 +6,11 @@ import os
 from scipy.fft import rfft
 from scipy.fft import  rfftfreq
 import plotly.graph_objs as go
-from scipy.signal import butter,lfilter,freqz
+from scipy.signal import butter,lfilter
+import matplotlib.pyplot as plt
 import sys
 sys.path.append('./')
-from mesaureComplexity import getGeneralDataForDataFrame
+from measureComplexity import getGeneralDataForDataFrame
 
 class FastFourierTransformation():
     def butterLowpass(cutoff, fs, order=5):
@@ -57,8 +58,7 @@ class FastFourierTransformation():
         else:
             side += ' (unverletzte Seite)'
 
-        muscle = 'Musculus ' + file.split('_')[2] + ' ' + side
-        title = 'Spectrum von '+name + ', ' + muscle
+        title = 'Spectrum von '+name + ','+ side
 
         return title
     
@@ -78,16 +78,26 @@ class FastFourierTransformation():
                     'y':0.95, 
                     'xanchor':'center',
                     'yanchor':'top'},
-            height=600,width=900
+            height=400,width=1000
             )
-        fig.update_xaxes(title_text = 'Frequency[Hz]')
-        fig.update_yaxes(title_text='Amplitude')
+        fig.update_xaxes(title_text = 'Frequenz [Hz]', range=[0,30])
+        fig.update_yaxes(title_text='Amplitude', range=[0,1])
         fig.update_traces(marker=dict(size=12,
                                 opacity=0.8,
                                 line=dict(width=2,
                                             color='DarkSlateGrey'),
                                 ),
                     selector=dict(mode='markers'))
+        
+
+
+        # fig2, ax = plt.subplots(1,1, figsize = [24,6])
+        # ax.plot(x,y)
+        # ax.set_xlabel('freq')
+        # ax.set_ylabel('amplitude')
+
+
+
         return fig
     
     def plotAllFFT(pathMUSpecs:str, start:float = 8.0, stop:float = 13.0, filterLevel:float = 0.0):
@@ -100,7 +110,8 @@ class FastFourierTransformation():
             rawForceData = dfMUSpecs['ContractionChData'].to_list()
             #get force signal for special time slot
             timeList = dfMUSpecs['ContractionChTime'].to_list()
-            signal = FastFourierTransformation.getTimeSlotArr(rawForceData,timeList,start,stop)
+            signal_temp = FastFourierTransformation.getTimeSlotArr(rawForceData,timeList,start,stop)
+            signal = (signal_temp - np.mean(signal_temp))/np.std(signal_temp) #normalisierung, verändert nur Skalierung der y-Achse
             title = FastFourierTransformation.getTitle(file=file)
 
             #filter values
@@ -110,7 +121,7 @@ class FastFourierTransformation():
                 fs = 2000.0       
                 cutoff = filterLevel 
                 signal = FastFourierTransformation.filter(data=signal,cutoff=cutoff,fs=fs,order=order)
-                title = FastFourierTransformation.getTitle(file=file) +' Tiefbassfilter '+ str(filterLevel)+' Hz'
+                title = FastFourierTransformation.getTitle(file=file) +' Tiefpassfilter '+ str(filterLevel)+' Hz'
 
 
             #fft
@@ -119,17 +130,27 @@ class FastFourierTransformation():
             #To get the frequency components (x-axis), you can use (fftfreq) from the scipy package. 
             #This method needs the number of samples (N) and the sampling rate as input arguments. 
             # And it returns a frequency axis with N frequency components
-            frequencyAxis = FastFourierTransformation.frequenComponents(len(signal),samplingRate=200.0)
+            frequencyAxis = FastFourierTransformation.frequenComponents(len(signal),samplingRate=2000.0)
 
             #plot graphics
             group = str(getGeneralDataForDataFrame.getGroupOfResearch( file.split('_')[0]))
-            fig = FastFourierTransformation.plotFFT(title=title,x=frequencyAxis,y=normalizedFourier,group=group)
+            fig = FastFourierTransformation.plotFFT(title=title,x=frequencyAxis[1:],y=normalizedFourier[1:],group=group)
+
+            # fig2, ax = plt.subplots(1,1, figsize = [24,6])
+            # duration = len(signal)/2000.0
+            # x = np.arange(8,duration+8, 1/2000)
+            # y=signal
+            # ax.plot(x,y)
+            # ax.set_xlabel('time')
+            # ax.set_ylabel('signal')
+
             fig.show()
             #store graphic
             titleForStoring = title.replace(' ', '_')
             print(titleForStoring)
             fig.write_html('../../DataCollection/Plots/fft/'+titleForStoring+'.html')
             fig.write_image('../../DataCollection/Plots/fft/'+titleForStoring+'.png')
+            #fig.savefig('../../DataCollection/Plots/fft/'+titleForStoring+'.pdf')
         return
 
             

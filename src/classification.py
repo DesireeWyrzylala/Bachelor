@@ -5,7 +5,7 @@ import os
 import sys
 sys.path.append('../')
 from calculateSpreads import SpreadsFiringRate
-from mesaureComplexity import getGeneralDataForDataFrame, complexityMeasurings 
+from measureComplexity import getGeneralDataForDataFrame, complexityMeasurings 
 
 class GetDataframeForClassification:
     def getInitialDataframe():

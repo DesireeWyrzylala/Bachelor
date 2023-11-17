@@ -1,5 +1,28 @@
 # Bachelor
+## Aufbau
++ `data`: 
+	+ enthält drei Beispiele der Kanaldaten, Dataframes, die für die Klassifikation und den verschiedenen Komplexitätsmaßen erstellt worden sind, sowie die Dataframes aus der Excel-Tabelle mit den dekompositionierten Daten aller Patienten
++ `docs`
+	+ enthält die erstellten Jupiter Notebook Dateien, mit denen die Funktionen getestet, Dataframes eingelesen und Plots generiert worden sind
+	+ enthält auch die Matlab -Funktionen, mit denen die Berechnungen für den Kraftkanale und vier Kanalsignale verwendet worden sind, sowie die PDFs, die im Vorfeld von der Sportklinik daraus generiert worden sind
+	+ im Ordner `pdf` ist auch die aktuelle Version der `Testversuche und Ideen`
++ `src`
+	+ enthält den Quellcode, mit denen die Berechnungen für die Arbeit durchgeführt und Dataframes erstellt  worden sind
+	+ `calculateSpreads.py`: zur Berechnung der Streumaße
+	+ `checkUpOnMUs`: zur Überprüfung der Rekrutierung und Derekrutierung der MUs
+	+ `correlateChannelData`: zum Testen der Autokorrelation der Rohsignale
+	+ `fastFourierTransformation`: zur Berechnung der FFT auf den Kraftsignalen
+	+ `getData`: zur Erstellung der Dataframes aus den MatLab Dateien
+	+ `measureComplexity`: zur Berechnung der verschiedenen Komplexitätsmaßen (Entropien, Fraktale Dimensionen)
+	+ `replotGraphics`: Nachstellen der Grafiken in den PDFs der Sportklinik
 
+
+## Bemerkungen:
++ Für die Berechnung der Daten bzw. das Nachstellen der Plots sind nicht alle Daten im Git vorhanden und es ist eine etwas andere Struktur, sodass manche Funktionen (wie die Erstellung der Dataframes aus der Excel-Tabelle oder den Kanaldaten) nicht möglich, da die Datenmenge zu groß ist
++ Zum Testen der Entropien wurde das Paket `Entropy` verwendet ([Link](https://raphaelvallat.com/entropy/build/html/index.html)). Es kann nicht über `pip` installiert werden, sondern muss direkt aus deren Git geclont werden mit folgendem Aufruf:
+		`git clone https://github.com/raphaelvallat/entropy.git entropy/`
+
+_________________________________________________________________
 
 
 ## Getting started

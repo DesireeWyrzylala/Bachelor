@@ -483,6 +483,7 @@ class getOtherFractaleDimensions():
             'muscle': [],
             'auswahl': [],
             'katz': [],
+            'higushi':[],
             'detrended fluctuation': []
         }
         df = pd.DataFrame(data)
@@ -502,6 +503,7 @@ class getOtherFractaleDimensions():
             'muscle': getGeneralDataForDataFrame.getMuscleNumber(muscle),
             'auswahl': getGeneralDataForDataFrame.getInjurendANdStrongLegSide(name)['auswahl'],
             'katz': complexityMeasurings.katzFractaledDimension(arr=arr),
+            'higushi': complexityMeasurings.higushiFractaleDimension(arr=arr),
             'detrended fluctuation': complexityMeasurings.detrendedFluctuationAnalysis(arr=arr)
         }
 
@@ -634,3 +636,7 @@ class complexityMeasurings():
     def detrendedFluctuationAnalysis(arr:list):
         dfa = ent.detrended_fluctuation(arr)
         return dfa
+    
+    def higushiFractaleDimension(arr:list):
+        hfd = ent.higuchi_fd(arr)
+        return hfd
