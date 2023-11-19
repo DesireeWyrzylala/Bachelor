@@ -10,7 +10,7 @@ from scipy.signal import butter,lfilter
 import matplotlib.pyplot as plt
 import sys
 sys.path.append('./')
-from measureComplexity import getGeneralDataForDataFrame
+from mesaureComplexity import getGeneralDataForDataFrame
 
 class FastFourierTransformation():
     def butterLowpass(cutoff, fs, order=5):
@@ -152,5 +152,19 @@ class FastFourierTransformation():
             fig.write_image('../../DataCollection/Plots/fft/'+titleForStoring+'.png')
             #fig.savefig('../../DataCollection/Plots/fft/'+titleForStoring+'.pdf')
         return
+    
+    def getAmplitudeAndFrequenzForOneSignal(rawForceData:list,timeList:list,start:float = 8.0, stop:float = 13.0, filterLevel:float = 0.0):
+        signal_temp = FastFourierTransformation.getTimeSlotArr(rawForceData,timeList,start,stop)
+        signal = (signal_temp - np.mean(signal_temp))/np.std(signal_temp)
+        if filterLevel > 0.0:
+            #Setting standard filter requirements.
+            order = 6
+            fs = 2000.0       
+            cutoff = filterLevel 
+            signal = FastFourierTransformation.filter(data=signal,cutoff=cutoff,fs=fs,order=order)
+        amplitude = FastFourierTransformation.amplitude(signal=signal, N=len(signal))[1:]
+        frequencyAxis = FastFourierTransformation.frequenComponents(len(signal),samplingRate=2000.0)[1:]
+
+        return frequencyAxis,amplitude
 
             
